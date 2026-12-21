@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Clean Interior — Вариант 1: Светлый цех</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f7f5;
+      --surface: #ffffff;
+      --ink: #111315;
+      --muted: #555b62;
+      --line: #dfe3dd;
+      --tape: #1d4ed8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Golos Text', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .wrap { width: min(100% - 32px, 1180px); margin-inline: auto; }
+
+    /* Top bar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 247, 245, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 20px;
+    }
+    .brand { font-weight: 700; font-size: 1.05rem; letter-spacing: -0.02em; }
+    .nav-links { display: flex; gap: 24px; font-size: 0.93rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-phone { font-weight: 600; font-size: 0.95rem; white-space: nowrap; }
+
+    /* Switcher strip */
+    .switcher {
+      background: var(--ink);
+      color: #fff;
+      font-size: 0.82rem;
+      padding: 8px 0;
+    }
+    .switcher .wrap { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+    .switcher a { color: #b6bec9; padding: 2px 8px; border-radius: 4px; }
+    .switcher a.current { background: var(--tape); color: #fff; font-weight: 600; }
+
+    /* Hero */
+    .hero {
+      padding: 48px 0 56px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 44px;
+      align-items: end;
+    }
+    h1 {
+      font-size: clamp(2.1rem, 4.2vw, 3.6rem);
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 460px;
+      margin-bottom: 28px;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 22px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid var(--ink);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .btn-primary { background: var(--tape); border-color: var(--tape); color: #fff; }
+    .btn-primary:hover { background: #1e40af; border-color: #1e40af; }
+    .btn-outline { background: transparent; color: var(--ink); }
+    .btn-outline:hover { background: var(--ink); color: #fff; }
+
+    .hero-photo {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 12px;
+      height: 430px;
+    }
+    .hero-photo figure {
+      position: relative;
+      overflow: hidden;
+      background: #e9ece8;
+      border-radius: 6px;
+    }
+    .hero-photo figcaption {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      background: rgba(17, 19, 21, 0.82);
+      color: #fff;
+      font-size: 0.78rem;
+      padding: 5px 9px;
+      border-radius: 4px;
+    }
+
+    /* Section */
+    section { padding: 64px 0; border-bottom: 1px solid var(--line); }
+    h2 {
+      font-size: clamp(1.55rem, 2.5vw, 2.2rem);
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
+    }
+    .lead { color: var(--muted); max-width: 560px; margin-bottom: 28px; }
+
+    /* Price sheet (looks like real service order sheet) */
+    .sheet {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .sheet-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1.6fr auto;
+      gap: 20px;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--line);
+      align-items: center;
+    }
+    .sheet-row:last-child { border-bottom: none; }
+    .sheet-name { font-weight: 600; font-size: 1.02rem; }
+    .sheet-desc { color: var(--muted); font-size: 0.92rem; }
+    .sheet-price { font-weight: 700; font-size: 1.08rem; white-space: nowrap; text-align: right; }
+
+    /* Photos strip */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .gallery figure {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .gallery .frame {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #e9ece8;
+      border-radius: 6px;
+    }
+    .gallery figcaption { font-size: 0.88rem; color: var(--muted); }
+
+    /* Reviews + Widget */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: 1fr 0.9fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .quote {
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .quote:first-child { padding-top: 0; }
+    .quote p { font-size: 1rem; margin-bottom: 8px; max-width: 560px; }
+    .quote small { color: var(--muted); font-size: 0.84rem; }
+    .widget-frame {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .widget-frame iframe { display: block; width: 100%; height: 480px; border: 0; }
+
+    /* Contacts */
+    .contacts {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 32px;
+    }
+    .contact-list { display: grid; gap: 18px; align-content: start; }
+    .contact-list strong { display: block; font-size: 0.82rem; color: var(--muted); font-weight: 500; margin-bottom: 2px; }
+    .contact-list span { font-size: 1.08rem; font-weight: 600; }
+    .map-frame { height: 340px; border-radius: 6px; overflow: hidden; border: 1px solid var(--line); }
+    .map-frame iframe { width: 100%; height: 100%; border: 0; }
+
+    footer { padding: 28px 0; font-size: 0.86rem; color: var(--muted); }
+    footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .hero-grid, .reviews-grid, .contacts, .hero-photo { grid-template-columns: 1fr; }
+      .hero-photo { height: auto; }
+      .hero-photo figure { aspect-ratio: 4 / 3; }
+      .sheet-row { grid-template-columns: 1fr; gap: 6px; }
+      .sheet-price { text-align: left; }
+      .gallery { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="switcher">
+    <div class="wrap">
+      <span>Варианты дизайна:</span>
+      <a class="current" href="variant-1-workshop.html">1. Светлый цех</a>
+      <a href="variant-2-graphite.html">2. Графитовый шоурум</a>
+      <a href="variant-3-craft.html">3. Локальный мастер</a>
+    </div>
+  </div>
+
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#">Clean Interior</a>
+      <nav class="nav-links">
+        <a href="#prices">Прайс</a>
+        <a href="#works">Работы</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a class="nav-phone" href="tel:+79080352876">+7 (908) 035-28-76</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <h1>Чистый салон и прозрачные фары за один день</h1>
+          <p>
+            Детейлинг-бокс в Ярославле на Тормозном шоссе, 93А. Химчистка легковых и грузовых машин,
+            полировка кузова, бронирование оптики, шумоизоляция и автозвук.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://t.me/+79080352876" target="_blank" rel="noopener">Написать в Telegram</a>
+            <a class="btn btn-outline" href="#prices">Открыть прайс</a>
+          </div>
+        </div>
+        <div class="hero-photo">
+          <figure>
+            <img src="assets/work-07.jpg" alt="Салон автомобиля после химчистки в Clean Interior" />
+            <figcaption>Салон после полной химчистки</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/work-05.jpg" alt="До и после полировки фар" />
+            <figcaption>До / после полировки фар</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <section id="prices">
+      <div class="wrap">
+        <h2>Прайс на основные работы</h2>
+        <p class="lead">Оценка 5.0 на Яндекс Картах (23 отзыва). Точная цена зависит от размера автомобиля и состояния.</p>
+        <div class="sheet">
+          <div class="sheet-row">
+            <div class="sheet-name">Комплексная химчистка салона</div>
+            <div class="sheet-desc">Сиденья, ковролин, потолок, пластик, труднодоступные зоны. Можно с разбором салона.</div>
+            <div class="sheet-price">от 7 000 ₽</div>
+          </div>
+          <div class="sheet-row">
+            <div class="sheet-name">Финишная полировка кузова</div>
+            <div class="sheet-desc">Удаление паутинки и мелких царапин, восстановление глубины цвета и блеска.</div>
+            <div class="sheet-price">от 7 000 ₽</div>
+          </div>
+          <div class="sheet-row">
+            <div class="sheet-name">Полировка и бронирование фар</div>
+            <div class="sheet-desc">Вышкуривание пожелтевшей оптики и защита полиуретановой плёнкой.</div>
+            <div class="sheet-price">от 3 000 ₽</div>
+          </div>
+          <div class="sheet-row">
+            <div class="sheet-name">Химчистка грузовых автомобилей (выезд)</div>
+            <div class="sheet-desc">Приезжаем со своим оборудованием: с вас помещение, с нас чистая кабина.</div>
+            <div class="sheet-price">от 10 000 ₽</div>
+          </div>
+          <div class="sheet-row">
+            <div class="sheet-name">Предпродажная подготовка, шумоизоляция, автозвук, озонация</div>
+            <div class="sheet-desc">Рассчитывается индивидуально после осмотра или фото.</div>
+            <div class="sheet-price">по расчёту</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="works">
+      <div class="wrap">
+        <h2>Реальные фотографии из бокса</h2>
+        <p class="lead">Снимки без фильтров из карточки Clean Interior на Яндекс Картах.</p>
+        <div class="gallery">
+          <figure>
+            <div class="frame"><img src="assets/work-03.jpg" alt="Химчистка с разбором сидений" /></div>
+            <figcaption>Полная химчистка пола со снятием сидений</figcaption>
+          </figure>
+          <figure>
+            <div class="frame"><img src="assets/work-10.jpg" alt="Зеркальная полировка кузова" /></div>
+            <figcaption>Отражение после финишной полировки</figcaption>
+          </figure>
+          <figure>
+            <div class="frame"><img src="assets/work-04.jpg" alt="Восстановленные фары" /></div>
+            <figcaption>Готовые фары после восстановления</figcaption>
+          </figure>
+          <figure>
+            <div class="frame"><img src="assets/work-06.jpg" alt="Белый Chevrolet Cruze у бокса" /></div>
+            <figcaption>Chevrolet Cruze после работ в студии</figcaption>
+          </figure>
+          <figure>
+            <div class="frame"><img src="assets/work-08.jpg" alt="Въезд в бокс Clean Interior" /></div>
+            <figcaption>Бокс Clean Interior в Дядьково</figcaption>
+          </figure>
+          <figure>
+            <div class="frame"><img src="assets/work-12.jpg" alt="Чистый подголовник" /></div>
+            <figcaption>Аккуратная чистка текстиля и мелочей</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews">
+      <div class="wrap">
+        <h2>Отзывы клиентов</h2>
+        <p class="lead">Живые комментарии с Яндекс Карт. Справа встроен официальный виджет, он обновляется сам.</p>
+        <div class="reviews-grid">
+          <div>
+            <div class="quote">
+              <p>«Максим, спасибо за химчистку, договорились — утром пригнал машину, а вечером уже забрал, и был доволен результатом. Очень быстро и качественно, цена приемлемая.»</p>
+              <small>Валера Яркин, 31 октября 2025 — 5/5</small>
+            </div>
+            <div class="quote">
+              <p>«Делал полировку кузова. В подарок нанесли антидождь. Рекомендую Максима всем, кто читает отзывы.»</p>
+              <small>Hgc Hhf, 2 декабря 2025 — 5/5</small>
+            </div>
+            <div class="quote">
+              <p>«Всё супер, дружеское общение, помощь и рекомендации. Делал химчистку и озонацию — недорого, быстро и качественно.»</p>
+              <small>Nick Jpeg, 3 августа 2025 — 5/5</small>
+            </div>
+            <div class="quote">
+              <p>«Ездил к ребятам на полировку и химчистку салона. Результатом остался доволен, приеду вновь.»</p>
+              <small>Александр М., 17 ноября 2025 — 5/5</small>
+            </div>
+          </div>
+          <div class="widget-frame">
+            <iframe src="https://yandex.ru/maps-reviews-widget/38710946017?comments" title="Отзывы Clean Interior на Яндекс Картах"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts">
+      <div class="wrap contacts">
+        <div class="contact-list">
+          <h2>Как нас найти</h2>
+          <div><strong>Адрес</strong><span>Ярославль, Тормозное шоссе, 93А (Дядьково)</span></div>
+          <div><strong>Телефон</strong><span><a href="tel:+79080352876">+7 (908) 035-28-76</a></span></div>
+          <div><strong>График</strong><span>Ежедневно до 20:00, по записи</span></div>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://t.me/+79080352876" target="_blank" rel="noopener">Telegram</a>
+            <a class="btn btn-outline" href="https://vk.com/cleaninterioryaroslavl" target="_blank" rel="noopener">ВКонтакте</a>
+          </div>
+        </div>
+        <div class="map-frame">
+          <iframe src="https://yandex.ru/map-widget/v1/?ll=39.928183%2C57.577952&z=15&pt=39.928183,57.577952,pm2rdm" title="Карта проезда"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Clean Interior, Ярославль</span>
+      <span><a href="https://yandex.ru/maps/org/clean_interior_yaroslavl/38710946017/reviews/" target="_blank" rel="noopener">Оставить отзыв на Яндекс Картах</a></span>
+    </div>
+  </footer>
+</body>
+</html>
