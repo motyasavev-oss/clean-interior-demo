@@ -2,183 +2,116 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Clean Interior — Вариант 2: Графитовый шоурум</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Clean Interior — Графитовый шоурум</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141517'/%3E%3Cpath d='M16 6l2.8 6.2L25 15l-6.2 2.8L16 24l-2.8-6.2L7 15l6.2-2.8z' fill='%23d4a656'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg: #141517;
-      --bg-2: #1b1d21;
-      --ink: #ededed;
-      --muted: #9da3ae;
-      --rule: #2d3138;
-      --brass: #d4a656;
-    }
+    :root { --bg: #141517; --bg-2: #1b1d21; --ink: #ededed; --muted: #9da3ae; --rule: #2d3138; --brass: #d4a656; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: var(--bg);
-      color: var(--ink);
-      font-family: 'IBM Plex Sans', system-ui, sans-serif;
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-    }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body { background: var(--bg); color: var(--ink); font-family: 'IBM Plex Sans', system-ui, sans-serif; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
     a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
     img { display: block; width: 100%; height: 100%; object-fit: cover; }
-    .wrap { width: min(100% - 36px, 1240px); margin-inline: auto; }
+    .wrap { width: min(100% - 32px, 1240px); margin-inline: auto; }
 
-    .switcher {
-      background: #0b0c0e;
-      color: var(--muted);
-      font-size: 0.82rem;
-      padding: 8px 0;
-      border-bottom: 1px solid var(--rule);
-    }
-    .switcher .wrap { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
-    .switcher a { padding: 2px 8px; }
+    .switcher { background: #0b0c0e; color: var(--muted); font-size: 0.8rem; padding: 8px 0; border-bottom: 1px solid var(--rule); }
+    .switcher .wrap { display: flex; gap: 8px; align-items: center; overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
+    .switcher .wrap::-webkit-scrollbar { display: none; }
+    .switcher span { flex-shrink: 0; margin-right: 4px; }
+    .switcher a { padding: 4px 10px; border-radius: 3px; flex-shrink: 0; }
     .switcher a.current { background: var(--brass); color: #111; font-weight: 600; }
 
-    header {
-      border-bottom: 1px solid var(--rule);
-      padding: 20px 0;
-    }
-    .head { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
-    .logo { font-family: 'Oswald', sans-serif; font-size: 1.45rem; letter-spacing: 0.06em; text-transform: uppercase; }
-    nav { display: flex; gap: 26px; font-size: 0.92rem; color: var(--muted); }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(20,21,23,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); }
+    .head { height: 64px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .logo { font-family: 'Oswald', sans-serif; font-size: 1.38rem; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+    nav { display: flex; gap: 24px; font-size: 0.92rem; color: var(--muted); }
     nav a:hover { color: var(--ink); }
-    .tel { font-weight: 600; white-space: nowrap; }
+    .tel { font-weight: 600; font-size: 0.9rem; white-space: nowrap; }
 
-    /* Full-bleed editorial hero */
-    .hero {
-      position: relative;
-      min-height: 74vh;
-      display: grid;
-      align-items: end;
-      overflow: hidden;
-      border-bottom: 1px solid var(--rule);
-    }
-    .hero-bg {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-    }
+    .hero { position: relative; min-height: 70vh; display: grid; align-items: end; overflow: hidden; border-bottom: 1px solid var(--rule); }
+    .hero-bg { position: absolute; inset: 0; z-index: 0; }
     .hero-bg img { filter: brightness(0.42) contrast(1.06); }
-    .hero-bg::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(20,21,23,0.18) 0%, rgba(20,21,23,0.92) 95%);
-    }
-    .hero-content {
-      position: relative;
-      z-index: 1;
-      padding: 96px 0 60px;
-      display: grid;
-      grid-template-columns: 1.3fr 0.7fr;
-      gap: 40px;
-      align-items: end;
-    }
-    h1 {
-      font-family: 'Oswald', sans-serif;
-      font-size: clamp(2.6rem, 6vw, 5.2rem);
-      line-height: 0.96;
-      letter-spacing: 0.01em;
-      text-transform: uppercase;
-      font-weight: 600;
-    }
-    .hero-side p { color: #d0d4dc; margin-bottom: 22px; font-size: 1rem; }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 48px;
-      padding: 0 24px;
-      font-weight: 600;
-      font-size: 0.92rem;
-      border-radius: 2px;
-      border: 1px solid var(--ink);
-      transition: background 0.15s ease, color 0.15s ease;
-    }
+    .hero-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,21,23,0.18) 0%, rgba(20,21,23,0.94) 95%); }
+    .hero-content { position: relative; z-index: 1; padding: 84px 0 54px; display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 36px; align-items: end; }
+    h1 { font-family: 'Oswald', sans-serif; font-size: clamp(2.35rem, 5.8vw, 5rem); line-height: 0.98; letter-spacing: 0.01em; text-transform: uppercase; font-weight: 600; }
+    .hero-side p { color: #d0d4dc; margin-bottom: 22px; font-size: 0.98rem; }
+    .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; font-weight: 600; font-size: 0.92rem; border-radius: 3px; border: 1px solid var(--ink); transition: background 0.15s ease, color 0.15s ease; }
     .btn-brass { background: var(--brass); border-color: var(--brass); color: #111; }
     .btn-brass:hover { background: #e1b86d; }
-    .btn-ghost { background: transparent; color: var(--ink); }
+    .btn-ghost { background: rgba(20,21,23,0.5); color: var(--ink); }
     .btn-ghost:hover { background: var(--ink); color: #111; }
-    .btns { display: flex; flex-wrap: wrap; gap: 10px; }
 
-    section { padding: 72px 0; border-bottom: 1px solid var(--rule); }
-    h2 {
-      font-family: 'Oswald', sans-serif;
-      font-size: clamp(1.9rem, 3.2vw, 2.8rem);
-      text-transform: uppercase;
-      font-weight: 500;
-      letter-spacing: 0.02em;
-      margin-bottom: 28px;
-    }
+    section { padding: 62px 0; border-bottom: 1px solid var(--rule); }
+    h2 { font-family: 'Oswald', sans-serif; font-size: clamp(1.75rem, 3.2vw, 2.7rem); text-transform: uppercase; font-weight: 500; letter-spacing: 0.02em; margin-bottom: 24px; }
 
-    /* Editorial price list */
     .price-list { border-top: 1px solid var(--rule); }
-    .price-item {
-      display: grid;
-      grid-template-columns: 1.2fr 1.6fr auto;
-      gap: 24px;
-      padding: 22px 0;
-      border-bottom: 1px solid var(--rule);
-      align-items: baseline;
-    }
-    .price-item h3 { font-size: 1.12rem; font-weight: 600; }
-    .price-item p { color: var(--muted); font-size: 0.94rem; }
-    .price-item strong { font-family: 'Oswald', sans-serif; font-size: 1.35rem; color: var(--brass); white-space: nowrap; }
+    .price-item { display: grid; grid-template-columns: 1.2fr 1.6fr auto; gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+    .price-item h3 { font-size: 1.06rem; font-weight: 600; }
+    .price-item p { color: var(--muted); font-size: 0.92rem; }
+    .price-item strong { font-family: 'Oswald', sans-serif; font-size: 1.3rem; color: var(--brass); white-space: nowrap; }
 
-    /* Asymmetric photo magazine layout */
-    .mag {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 16px;
-    }
-    .mag figure { overflow: hidden; background: var(--bg-2); }
-    .mag .c7 { grid-column: span 7; height: 420px; }
-    .mag .c5 { grid-column: span 5; height: 420px; }
-    .mag .c4 { grid-column: span 4; height: 340px; }
+    .mag { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
+    .mag figure { overflow: hidden; background: var(--bg-2); cursor: zoom-in; border: 1px solid var(--rule); }
+    .mag figure img { transition: transform 0.4s ease; }
+    .mag figure:hover img { transform: scale(1.04); }
+    .mag .c7 { grid-column: span 7; height: 400px; }
+    .mag .c5 { grid-column: span 5; height: 400px; }
+    .mag .c4 { grid-column: span 4; height: 320px; }
 
-    /* Reviews */
-    .rev-layout {
-      display: grid;
-      grid-template-columns: 1fr 0.95fr;
-      gap: 40px;
-      align-items: start;
-    }
-    .rev-block { padding: 24px 0; border-top: 1px solid var(--rule); }
-    .rev-block p { font-size: 1.06rem; margin-bottom: 10px; }
-    .rev-block span { color: var(--brass); font-size: 0.86rem; }
-    .widget { background: #fff; border: 1px solid var(--rule); }
-    .widget iframe { display: block; width: 100%; height: 490px; border: 0; }
+    .rev-layout { display: grid; grid-template-columns: 1fr 0.95fr; gap: 36px; align-items: start; }
+    .rev-block { padding: 20px 0; border-top: 1px solid var(--rule); }
+    .rev-block p { font-size: 1rem; margin-bottom: 8px; }
+    .rev-block span { color: var(--brass); font-size: 0.84rem; }
+    .widget { background: #fff; border: 1px solid var(--rule); overflow: hidden; }
+    .widget iframe { display: block; width: 100%; height: 480px; border: 0; }
 
-    /* Footer / contacts */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 40px;
-    }
-    .contact-grid dl { display: grid; gap: 18px; margin-bottom: 24px; }
-    .contact-grid dt { font-size: 0.82rem; color: var(--muted); }
-    .contact-grid dd { font-size: 1.15rem; font-weight: 500; }
-    .map { height: 340px; border: 1px solid var(--rule); }
-    .map iframe { width: 100%; height: 100%; border: 0; }
+    .contact-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 36px; }
+    .contact-grid dl { display: grid; gap: 16px; margin-bottom: 22px; }
+    .contact-grid dt { font-size: 0.8rem; color: var(--muted); }
+    .contact-grid dd { font-size: 1.1rem; font-weight: 500; }
+    .map { min-height: 330px; border: 1px solid var(--rule); overflow: hidden; }
+    .map iframe { display: block; width: 100%; height: 100%; min-height: 330px; border: 0; filter: grayscale(0.25); }
 
-    footer { padding: 26px 0; color: var(--muted); font-size: 0.86rem; }
+    footer { padding: 26px 0; color: var(--muted); font-size: 0.84rem; }
 
-    @media (max-width: 860px) {
+    .lb { position: fixed; inset: 0; z-index: 100; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 20px; background: rgba(10,10,12,0.95); }
+    .lb.is-open { display: flex; }
+    .lb img { max-width: min(100%, 960px); max-height: 78vh; width: auto; height: auto; object-fit: contain; }
+    .lb p { color: #d0d4dc; font-size: 0.9rem; margin-top: 12px; text-align: center; }
+    .lb button { position: fixed; top: 16px; right: 16px; width: 44px; height: 44px; border: 1px solid var(--rule); background: var(--bg-2); color: var(--ink); font-size: 1.35rem; }
+
+    .mobile-bar { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(14,15,18,0.96); backdrop-filter: blur(12px); border-top: 1px solid var(--rule); }
+    .mobile-bar .btn { min-height: 44px; width: 100%; padding: 0 10px; font-size: 0.88rem; }
+
+    @media (max-width: 880px) {
       nav { display: none; }
-      .hero-content, .price-item, .rev-layout, .contact-grid { grid-template-columns: 1fr; }
-      .mag .c7, .mag .c5, .mag .c4 { grid-column: span 12; height: 280px; }
+      .hero { min-height: auto; }
+      .hero-content { padding: 54px 0 38px; grid-template-columns: 1fr; gap: 22px; }
+      .price-item, .rev-layout, .contact-grid { grid-template-columns: 1fr; gap: 10px; }
+      .mag .c7, .mag .c5, .mag .c4 { grid-column: span 12; height: auto; aspect-ratio: 4 / 3; }
+      section { padding: 44px 0; }
+      .widget iframe { height: 420px; }
+      .map, .map iframe { min-height: 270px; height: 270px; }
+      .mobile-bar { display: grid; }
+      body { padding-bottom: 72px; }
+    }
+    @media (max-width: 520px) {
+      .wrap { width: min(100% - 24px, 1240px); }
+      .tel { font-size: 0.84rem; }
+      .btns { flex-direction: column; }
+      .btns .btn { width: 100%; }
     }
   </style>
 </head>
 <body>
   <div class="switcher">
     <div class="wrap">
-      <span>Варианты дизайна:</span>
+      <span>Стили:</span>
       <a href="variant-1-workshop.html">1. Светлый цех</a>
       <a class="current" href="variant-2-graphite.html">2. Графитовый шоурум</a>
       <a href="variant-3-craft.html">3. Локальный мастер</a>
@@ -200,18 +133,13 @@
 
   <main>
     <div class="hero">
-      <div class="hero-bg">
-        <img src="assets/work-10.jpg" alt="Зеркальная полировка кузова в Clean Interior" />
-      </div>
+      <div class="hero-bg"><img src="assets/work-10.jpg" alt="Зеркальная полировка кузова" /></div>
       <div class="wrap hero-content">
         <h1>Clean Interior<br />Ярославль</h1>
         <div class="hero-side">
-          <p>
-            Химчистка салона, финишная полировка, восстановление и бронирование фар,
-            выездная чистка грузовых авто. Рейтинг 5.0 на Яндекс Картах.
-          </p>
+          <p>Химчистка салона, финишная полировка, восстановление и бронирование фар, выездная чистка грузовых авто. Рейтинг 5.0 на Яндекс Картах.</p>
           <div class="btns">
-            <a class="btn btn-brass" href="https://t.me/+79080352876" target="_blank" rel="noopener">Запись в Telegram</a>
+            <a class="btn btn-brass" href="https://vk.com/cleaninterioryaroslavl" target="_blank" rel="noopener">Написать ВКонтакте</a>
             <a class="btn btn-ghost" href="tel:+79080352876">Позвонить</a>
           </div>
         </div>
@@ -222,31 +150,11 @@
       <div class="wrap">
         <h2>Услуги и стоимость</h2>
         <div class="price-list">
-          <div class="price-item">
-            <h3>Химчистка салона</h3>
-            <p>Полная очистка кожи, текстиля, пола и потолка. При необходимости — со снятием сидений.</p>
-            <strong>от 7 000 ₽</strong>
-          </div>
-          <div class="price-item">
-            <h3>Финишная полировка</h3>
-            <p>Удаление мелких царапин и восстановление глубокого зеркального блеска.</p>
-            <strong>от 7 000 ₽</strong>
-          </div>
-          <div class="price-item">
-            <h3>Бронирование фар</h3>
-            <p>Шлифовка, полировка до прозрачности и оклейка полиуретановой плёнкой.</p>
-            <strong>от 3 000 ₽</strong>
-          </div>
-          <div class="price-item">
-            <h3>Грузовые авто на выезд</h3>
-            <p>Выезжаем с оборудованием для комплексной химчистки кабин.</p>
-            <strong>от 10 000 ₽</strong>
-          </div>
-          <div class="price-item">
-            <h3>Шумоизоляция, автозвук, озонация</h3>
-            <p>Дополнительный комфорт и полное удаление неприятных запахов.</p>
-            <strong>по расчёту</strong>
-          </div>
+          <div class="price-item"><h3>Химчистка салона</h3><p>Полная очистка кожи, текстиля, пола и потолка. При необходимости — со снятием сидений.</p><strong>от 7 000 ₽</strong></div>
+          <div class="price-item"><h3>Финишная полировка</h3><p>Удаление мелких царапин и восстановление глубокого зеркального блеска.</p><strong>от 7 000 ₽</strong></div>
+          <div class="price-item"><h3>Бронирование фар</h3><p>Шлифовка, полировка до прозрачности и оклейка полиуретановой плёнкой.</p><strong>от 3 000 ₽</strong></div>
+          <div class="price-item"><h3>Грузовые авто на выезд</h3><p>Выезжаем с оборудованием для комплексной химчистки кабин.</p><strong>от 10 000 ₽</strong></div>
+          <div class="price-item"><h3>Шумоизоляция, автозвук, озонация</h3><p>Дополнительный комфорт и полное удаление неприятных запахов.</p><strong>по расчёту</strong></div>
         </div>
       </div>
     </section>
@@ -255,11 +163,11 @@
       <div class="wrap">
         <h2>Живые работы</h2>
         <div class="mag">
-          <figure class="c7"><img src="assets/work-05.jpg" alt="До и после полировки фар" /></figure>
-          <figure class="c5"><img src="assets/work-07.jpg" alt="Салон автомобиля после химчистки" /></figure>
-          <figure class="c4"><img src="assets/work-03.jpg" alt="Химчистка пола с разбором" /></figure>
-          <figure class="c4"><img src="assets/work-04.jpg" alt="Отполированные фары" /></figure>
-          <figure class="c4"><img src="assets/work-08.jpg" alt="Бокс Clean Interior" /></figure>
+          <figure class="c7" data-lb="assets/work-05.jpg" data-cap="До и после полировки фар"><img src="assets/work-05.jpg" alt="До и после полировки фар" /></figure>
+          <figure class="c5" data-lb="assets/work-07.jpg" data-cap="Салон после полной химчистки"><img src="assets/work-07.jpg" alt="Салон автомобиля после химчистки" /></figure>
+          <figure class="c4" data-lb="assets/work-03.jpg" data-cap="Химчистка пола со снятием сидений"><img src="assets/work-03.jpg" alt="Химчистка пола с разбором" /></figure>
+          <figure class="c4" data-lb="assets/work-04.jpg" data-cap="Отполированные и защищённые фары"><img src="assets/work-04.jpg" alt="Отполированные фары" /></figure>
+          <figure class="c4" data-lb="assets/work-08.jpg" data-cap="Бокс Clean Interior в Дядьково"><img src="assets/work-08.jpg" alt="Бокс Clean Interior" /></figure>
         </div>
       </div>
     </section>
@@ -268,26 +176,12 @@
       <div class="wrap rev-layout">
         <div>
           <h2>Отзывы 5.0</h2>
-          <div class="rev-block">
-            <p>«Максим, спасибо за химчистку, утром пригнал машину, а вечером уже забрал. Очень быстро, качественно и цена приемлемая.»</p>
-            <span>Валера Яркин — 31 октября 2025</span>
-          </div>
-          <div class="rev-block">
-            <p>«Делал полировку кузова. В подарок нанесли антидождь. Рекомендую Максима всем, кто читает отзывы.»</p>
-            <span>Hgc Hhf — 2 декабря 2025</span>
-          </div>
-          <div class="rev-block">
-            <p>«Отличный сервис. Мужики всё сделали достойно, без лишней воды, ценник адекватный.»</p>
-            <span>даня ш. — 3 декабря 2025</span>
-          </div>
-          <div class="rev-block">
-            <p>«Химчистка + озонация — всем советую, недорого, быстро и качественно.»</p>
-            <span>Nick Jpeg — 3 августа 2025</span>
-          </div>
+          <div class="rev-block"><p>«Максим, спасибо за химчистку, утром пригнал машину, а вечером уже забрал. Очень быстро, качественно и цена приемлемая.»</p><span>Валера Яркин — 31 октября 2025</span></div>
+          <div class="rev-block"><p>«Делал полировку кузова. В подарок нанесли антидождь. Рекомендую Максима всем, кто читает отзывы.»</p><span>Hgc Hhf — 2 декабря 2025</span></div>
+          <div class="rev-block"><p>«Отличный сервис. Мужики всё сделали достойно, без лишней воды, ценник адекватный.»</p><span>даня ш. — 3 декабря 2025</span></div>
+          <div class="rev-block"><p>«Химчистка + озонация — всем советую, недорого, быстро и качественно.»</p><span>Nick Jpeg — 3 августа 2025</span></div>
         </div>
-        <div class="widget">
-          <iframe src="https://yandex.ru/maps-reviews-widget/38710946017?comments" title="Отзывы Яндекс Карт"></iframe>
-        </div>
+        <div class="widget"><iframe src="https://yandex.ru/maps-reviews-widget/38710946017?comments" title="Отзывы Яндекс Карт"></iframe></div>
       </div>
     </section>
 
@@ -301,19 +195,30 @@
             <div><dt>Режим работы</dt><dd>Ежедневно до 20:00, по записи</dd></div>
           </dl>
           <div class="btns">
-            <a class="btn btn-brass" href="https://t.me/+79080352876" target="_blank" rel="noopener">Telegram</a>
-            <a class="btn btn-ghost" href="https://vk.com/cleaninterioryaroslavl" target="_blank" rel="noopener">ВКонтакте</a>
+            <a class="btn btn-brass" href="https://vk.com/cleaninterioryaroslavl" target="_blank" rel="noopener">ВКонтакте</a>
+            <a class="btn btn-ghost" href="https://api.whatsapp.com/send?phone=79080352876" target="_blank" rel="noopener">WhatsApp</a>
           </div>
         </div>
-        <div class="map">
-          <iframe src="https://yandex.ru/map-widget/v1/?ll=39.928183%2C57.577952&z=15&pt=39.928183,57.577952,pm2rdm" title="Карта Clean Interior"></iframe>
-        </div>
+        <div class="map"><iframe src="https://yandex.ru/map-widget/v1/?ll=39.928183%2C57.577952&z=15&pt=39.928183,57.577952,pm2rdm" title="Карта Clean Interior"></iframe></div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="wrap">Clean Interior, Ярославль — Тормозное шоссе, 93А</div>
-  </footer>
+  <footer><div class="wrap">Clean Interior, Ярославль — Тормозное шоссе, 93А</div></footer>
+
+  <div class="mobile-bar">
+    <a class="btn btn-ghost" href="tel:+79080352876">Позвонить</a>
+    <a class="btn btn-brass" href="https://vk.com/cleaninterioryaroslavl" target="_blank" rel="noopener">ВКонтакте</a>
+  </div>
+
+  <div class="lb" id="lb"><button id="lbClose" aria-label="Закрыть">✕</button><img id="lbImg" src="" alt="" /><p id="lbCap"></p></div>
+  <script>
+    const lb = document.getElementById('lb'), img = document.getElementById('lbImg'), cap = document.getElementById('lbCap');
+    document.querySelectorAll('[data-lb]').forEach(el => el.addEventListener('click', () => { img.src = el.dataset.lb; cap.textContent = el.dataset.cap || ''; lb.classList.add('is-open'); document.body.style.overflow = 'hidden'; }));
+    const closeLb = () => { lb.classList.remove('is-open'); document.body.style.overflow = ''; };
+    document.getElementById('lbClose').addEventListener('click', closeLb);
+    lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+  </script>
 </body>
 </html>
