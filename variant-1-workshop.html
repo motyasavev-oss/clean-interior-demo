@@ -219,6 +219,8 @@
       .sheet-price { text-align: left; }
       .gallery { grid-template-columns: 1fr; }
     }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } }
   </style>
 </head>
 <body>

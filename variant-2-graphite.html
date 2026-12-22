@@ -106,6 +106,8 @@
       .btns { flex-direction: column; }
       .btns .btn { width: 100%; }
     }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } }
   </style>
 </head>
 <body>
@@ -135,7 +137,7 @@
     <div class="hero">
       <div class="hero-bg"><img src="assets/work-10.jpg" alt="Зеркальная полировка кузова" /></div>
       <div class="wrap hero-content">
-        <h1>Clean Interior<br />Ярославль</h1>
+        <h1>Химчистка, полировка<br />и фары за 1 день</h1>
         <div class="hero-side">
           <p>Химчистка салона, финишная полировка, восстановление и бронирование фар, выездная чистка грузовых авто. Рейтинг 5.0 на Яндекс Картах.</p>
           <div class="btns">
@@ -211,7 +213,7 @@
     <a class="btn btn-brass" href="https://vk.com/cleaninterioryaroslavl" target="_blank" rel="noopener">ВКонтакте</a>
   </div>
 
-  <div class="lb" id="lb"><button id="lbClose" aria-label="Закрыть">✕</button><img id="lbImg" src="" alt="" /><p id="lbCap"></p></div>
+  <div class="lb" id="lb"><button id="lbClose" aria-label="Закрыть">✕</button><img id="lbImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="Просмотр фото" /><p id="lbCap"></p></div>
   <script>
     const lb = document.getElementById('lb'), img = document.getElementById('lbImg'), cap = document.getElementById('lbCap');
     document.querySelectorAll('[data-lb]').forEach(el => el.addEventListener('click', () => { img.src = el.dataset.lb; cap.textContent = el.dataset.cap || ''; lb.classList.add('is-open'); document.body.style.overflow = 'hidden'; }));

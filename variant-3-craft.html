@@ -51,7 +51,7 @@
     .srv strong { color: var(--pine); font-weight: 800; white-space: nowrap; }
 
     .photos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-    .photos .p { aspect-ratio: 3 / 4; border-radius: 12px; overflow: hidden; background: #e2dfd7; cursor: zoom-in; border: 1px solid var(--line); }
+    .photos .p { aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: #e2dfd7; cursor: zoom-in; border: 1px solid var(--line); }
 
     .rev-grid { display: grid; grid-template-columns: 1fr 0.95fr; gap: 26px; align-items: start; }
     .rev-card { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-bottom: 12px; }
@@ -93,6 +93,8 @@
       .btns .btn { width: 100%; }
       .srv { flex-direction: column; gap: 6px; }
     }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } }
   </style>
 </head>
 <body>
@@ -189,7 +191,7 @@
     <a class="btn btn-pine" href="https://vk.com/cleaninterioryaroslavl" target="_blank" rel="noopener">ВКонтакте</a>
   </div>
 
-  <div class="lb" id="lb"><button id="lbClose" aria-label="Закрыть">✕</button><img id="lbImg" src="" alt="" /><p id="lbCap"></p></div>
+  <div class="lb" id="lb"><button id="lbClose" aria-label="Закрыть">✕</button><img id="lbImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="Просмотр фото" /><p id="lbCap"></p></div>
   <script>
     const lb = document.getElementById('lb'), img = document.getElementById('lbImg'), cap = document.getElementById('lbCap');
     document.querySelectorAll('[data-lb]').forEach(el => el.addEventListener('click', () => { img.src = el.dataset.lb; cap.textContent = el.dataset.cap || ''; lb.classList.add('is-open'); document.body.style.overflow = 'hidden'; }));
